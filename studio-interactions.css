@@ -114,31 +114,6 @@
 .contact-channel-row .contact-channel-copy strong {
   overflow-wrap: anywhere;
 }
-.contact-copy-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-}
-.footer .copy-contact {
-  color: #eaece0;
-  border-color: #eaece033;
-  margin-top: 8px;
-}
-.footer .contact-copy-meta .copy-contact {
-  min-width: 88px;
-  padding-inline: 9px;
-  margin-top: 0;
-}
-.footer .copy-contact.is-copied {
-  color: #ffb77e;
-  border-color: #ffb77e88;
-}
-.footer .contact-copy-meta small {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
 .process .process-photo {
   position: relative;
   overflow: visible;
@@ -206,14 +181,6 @@
 }
 .process.has-step-story .is-current-step .step-label {
   color: #ad4d17;
-}
-@media (max-width: 760px) {
-  .footer .contact-copy-meta {
-    justify-content: center;
-  }
-  .footer .copy-contact {
-    margin-inline: auto;
-  }
 }
 @media (max-width: 400px) {
   .contact-channel-row .contact-channel-card {

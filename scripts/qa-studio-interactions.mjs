@@ -148,10 +148,14 @@ try {
     const mailToggle = page.locator(".footer-toggle").first();
     if (!((await mailToggle.getAttribute("open")) !== null))
       await mailToggle.locator("summary").click();
-    await mailToggle.locator(".copy-contact").click();
     assert.equal(
-      await page.evaluate(() => navigator.clipboard.readText()),
-      "info@promovermarketing.com.ar",
+      await page.locator(".footer .copy-contact").count(),
+      0,
+      "Footer keeps contact links without copy controls",
+    );
+    assert.equal(
+      await mailToggle.locator(".footer-mail").getAttribute("href"),
+      "mailto:info@promovermarketing.com.ar",
     );
     assert.ok(
       await page.evaluate(

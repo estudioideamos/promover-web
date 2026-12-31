@@ -901,12 +901,19 @@ select {
 }
 @media (min-width: 1101px) {
   .footer .footer-directory {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(
-        0,
-        1fr
-      ) minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr)
+      minmax(0, 1fr);
     gap: clamp(20px, 2.4vw, 38px);
-    padding: 22px 0 34px;
+    padding: 22px 0 40px;
+  }
+  .footer .footer-signature {
+    padding-bottom: 38px;
+  }
+  .footer .footer-phone > small {
+    display: block;
+    white-space: nowrap;
+    margin-top: 12px;
   }
   .footer .footer-directory-item:last-child {
     width: 100%;

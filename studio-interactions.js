@@ -83,7 +83,7 @@
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   status.setAttribute("aria-atomic", "true");
-  document.body.append(status);
+  if (document.querySelector(".contact-channels")) document.body.append(status);
   const copyIcon =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>';
   const doneIcon =
@@ -105,16 +105,13 @@
       trigger.focus({ preventScroll: true });
     }
   }
-  function copyButton(value, label, compact = false) {
+  function copyButton(value, label) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = compact
-      ? "copy-contact copy-contact-icon"
-      : "copy-contact";
+    button.className = "copy-contact copy-contact-icon";
     button.dataset.copyValue = value;
     button.setAttribute("aria-label", `Copiar ${label}: ${value}`);
-    button.innerHTML =
-      copyIcon + `<span>${compact ? "Copiar" : `Copiar ${label}`}</span>`;
+    button.innerHTML = copyIcon + "<span>Copiar</span>";
     const original = button.innerHTML;
     let timer;
     button.addEventListener("click", async () => {
@@ -169,18 +166,7 @@
     const row = document.createElement("div");
     row.className = "contact-channel-row";
     link.before(row);
-    row.append(link, copyButton(value, email ? "email" : "teléfono", true));
-  }
-  for (const phone of document.querySelectorAll(".footer-phone")) {
-    const small = phone.querySelector("small");
-    if (!small) continue;
-    const meta = document.createElement("div");
-    meta.className = "contact-copy-meta";
-    small.before(meta);
-    meta.append(small, copyButton("11 6717-2341", "teléfono", true));
-  }
-  for (const mail of document.querySelectorAll(".footer-mail")) {
-    mail.after(copyButton(mail.getAttribute("href").slice(7), "email"));
+    row.append(link, copyButton(value, email ? "email" : "teléfono"));
   }
 
   const process = document.querySelector(".process");
