@@ -90,6 +90,36 @@ const categoryButtons = [...document.querySelectorAll("[data-category]")];
 let categoryIndex = 0;
 const detailMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const detailAnimations = new Map();
+function openProductSheet(button) {
+  const origin = button
+    .querySelector(".category-photo")
+    ?.getBoundingClientRect();
+  dialog.showModal();
+  document.body.classList.add("locked");
+  if (detailMotion.matches || navigator.connection?.saveData) return;
+  const target = dialog.getBoundingClientRect();
+  const clamp = (value) => Math.max(-80, Math.min(80, value));
+  const x = origin
+    ? clamp(origin.x + origin.width / 2 - target.x - target.width / 2)
+    : 0;
+  const y = origin
+    ? clamp(origin.y + origin.height / 2 - target.y - target.height / 2)
+    : 24;
+  const animation = dialog.animate(
+    [
+      { opacity: 0, transform: `translate(${x}px, ${y}px) scale(.94)` },
+      { opacity: 1, transform: "translate(0, 0) scale(1)" },
+    ],
+    { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" },
+  );
+  detailAnimations.set(dialog, animation);
+  animation.finished
+    .then(() => {
+      if (detailAnimations.get(dialog) === animation)
+        detailAnimations.delete(dialog);
+    })
+    .catch(() => {});
+}
 function fadeProduct(element) {
   detailAnimations.get(element)?.cancel();
   if (!dialog.open || detailMotion.matches) return;
@@ -118,8 +148,7 @@ document.querySelectorAll("[data-category]").forEach((button) =>
   button.addEventListener("click", () => {
     lastCategory = button;
     renderCategory(categoryButtons.indexOf(button));
-    dialog.showModal();
-    document.body.classList.add("locked");
+    openProductSheet(button);
   }),
 );
 function renderCategory(index, announce = false) {

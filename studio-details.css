@@ -260,8 +260,8 @@ select {
     color: #626958 !important;
   }
   .category-arrow {
-    width: 44px !important;
-    height: 44px !important;
+    width: 44px;
+    height: 44px;
     right: 14px;
     bottom: 14px;
   }

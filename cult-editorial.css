@@ -1,0 +1,104 @@
+/* Cult UI references: Cutout Card, Background Image Texture, Expandable Screen.
+   Original CSS/WAAPI adaptation for Promover's static, dependency-free interface. */
+.universe,
+.process {
+  position: relative;
+  isolation: isolate;
+}
+.universe::before,
+.process::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/paper-grain.svg") repeat;
+  opacity: 0.17;
+}
+.universe .category-photo {
+  border-radius: 4px;
+}
+.universe .category-arrow,
+.universe .category:hover .category-arrow {
+  right: 0;
+  bottom: 0;
+  width: 66px;
+  height: 66px;
+  padding: 13px 0 0 13px;
+  border: 0;
+  border-radius: 24px 0 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  transform: none;
+  overflow: visible;
+}
+.universe .category-arrow::before,
+.universe .category-arrow::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 0 0 22px 0;
+  box-shadow: 8px 8px 0 8px var(--paper);
+  pointer-events: none;
+}
+.universe .category-arrow::before {
+  right: 0;
+  bottom: 100%;
+}
+.universe .category-arrow::after {
+  right: 100%;
+  bottom: 0;
+}
+.universe .category-arrow .arrow-icon {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border: 1px solid #24262125;
+  border-radius: 50%;
+  background: var(--paper);
+  transform: none;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.universe .category:focus-visible .category-arrow .arrow-icon {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}
+.universe .category-caption {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2426211c;
+}
+.universe .category.special {
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .universe .category:hover .category-arrow .arrow-icon {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: #fff;
+  }
+  .universe .category:focus-visible .category-photo img {
+    transform: scale(1.045);
+  }
+}
+@media (max-width: 760px) {
+  .universe .category-arrow,
+  .universe .category:hover .category-arrow {
+    width: 58px;
+    height: 58px;
+    padding: 9px 0 0 9px;
+    border-radius: 20px 0 0 0;
+  }
+  .universe .category-caption {
+    padding-bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .universe .category-arrow .arrow-icon {
+    transition: none;
+  }
+}
