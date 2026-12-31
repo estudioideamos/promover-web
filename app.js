@@ -120,13 +120,17 @@ function openProductSheet(button) {
     })
     .catch(() => {});
 }
-function fadeProduct(element) {
+function fadeProduct(element, direction = 0) {
   detailAnimations.get(element)?.cancel();
-  if (!dialog.open || detailMotion.matches) return;
-  const animation = element.animate([{ opacity: 0.45 }, { opacity: 1 }], {
-    duration: 220,
-    easing: "ease-out",
-  });
+  if (!dialog.open || detailMotion.matches || navigator.connection?.saveData)
+    return;
+  const animation = element.animate(
+    [
+      { opacity: 0.35, transform: `translateX(${direction * 24}px)` },
+      { opacity: 1, transform: "translateX(0)" },
+    ],
+    { duration: 280, easing: "cubic-bezier(.22, 1, .36, 1)" },
+  );
   detailAnimations.set(element, animation);
   animation.finished
     .then(() => {
@@ -137,13 +141,17 @@ function fadeProduct(element) {
 }
 document
   .querySelector("#dialog-image")
-  .addEventListener("load", (event) => fadeProduct(event.target));
-detailMotion.addEventListener("change", () => {
-  if (detailMotion.matches) {
+  .addEventListener("load", (event) =>
+    fadeProduct(event.target, Number(event.target.dataset.direction) || 0),
+  );
+function syncDetailMotion() {
+  if (detailMotion.matches || navigator.connection?.saveData) {
     for (const animation of detailAnimations.values()) animation.cancel();
     detailAnimations.clear();
   }
-});
+}
+detailMotion.addEventListener("change", syncDetailMotion);
+navigator.connection?.addEventListener("change", syncDetailMotion);
 document.querySelectorAll("[data-category]").forEach((button) =>
   button.addEventListener("click", () => {
     lastCategory = button;
@@ -151,7 +159,7 @@ document.querySelectorAll("[data-category]").forEach((button) =>
     openProductSheet(button);
   }),
 );
-function renderCategory(index, announce = false) {
+function renderCategory(index, announce = false, direction = 0) {
   categoryIndex = (index + categoryButtons.length) % categoryButtons.length;
   const c = categories[categoryButtons[categoryIndex].dataset.category];
   const source = document.querySelector("#dialog-source");
@@ -161,6 +169,8 @@ function renderCategory(index, announce = false) {
   document.querySelector("#dialog-title").textContent = c.title;
   document.querySelector("#dialog-description").textContent = c.description;
   const img = document.querySelector("#dialog-image");
+  detailAnimations.get(img)?.cancel();
+  img.dataset.direction = direction;
   img.src = `assets/${c.image}.webp`;
   dialog
     .querySelector(".product-visual")
@@ -198,7 +208,7 @@ function renderCategory(index, announce = false) {
   document.querySelector("#dialog-announcement").textContent = announce
     ? c.title
     : "";
-  if (announce) fadeProduct(dialog.querySelector(".dialog-copy"));
+  if (announce) fadeProduct(dialog.querySelector(".dialog-copy"), direction);
   dialog.dispatchEvent(
     new CustomEvent("productchange", {
       detail: {
@@ -210,15 +220,16 @@ function renderCategory(index, announce = false) {
 }
 dialog
   .querySelector("[data-product-previous]")
-  .addEventListener("click", () => renderCategory(categoryIndex - 1, true));
+  .addEventListener("click", () => renderCategory(categoryIndex - 1, true, -1));
 dialog
   .querySelector("[data-product-next]")
-  .addEventListener("click", () => renderCategory(categoryIndex + 1, true));
+  .addEventListener("click", () => renderCategory(categoryIndex + 1, true, 1));
 dialog.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
-    renderCategory(categoryIndex + (event.key === "ArrowRight" ? 1 : -1), true);
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    renderCategory(categoryIndex + direction, true, direction);
   }
 });
 document

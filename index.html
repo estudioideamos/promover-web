@@ -177,6 +177,8 @@
     <link rel="stylesheet" href="studio-details.css" />
     <link rel="stylesheet" href="client-review.css" />
     <link rel="stylesheet" href="cult-editorial.css" />
+    <link rel="stylesheet" href="studio-interactions.css" />
+    <script src="studio-interactions.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#contenido">Ir al contenido</a>
@@ -1110,14 +1112,49 @@
                 <path d="M9 6l6 6-6 6" /></svg
             ></a>
             <figure class="process-photo">
-              <img
-                decoding="async"
-                src="assets/workshop-detail-refined.webp"
-                width="766"
-                height="692"
-                loading="lazy"
-                alt="Detalle de confección compartido por Promover"
-              />
+              <span
+                class="process-frame"
+                data-caption="Tu idea, el punto de partida."
+                aria-hidden="true"
+              >
+                <img
+                  decoding="async"
+                  src="assets/hero-promover.webp"
+                  width="1531"
+                  height="1027"
+                  loading="lazy"
+                  alt="Composición ilustrativa de productos como punto de partida para una marca"
+                />
+              </span>
+              <span
+                class="process-frame"
+                data-caption="Cada detalle se define a medida."
+                aria-hidden="true"
+              >
+                <img
+                  decoding="async"
+                  src="assets/workshop-refined.webp"
+                  width="1588"
+                  height="2200"
+                  loading="lazy"
+                  alt="Desarrollo de moldería y corte de cuero en el taller"
+                />
+              </span>
+              <span
+                class="process-frame is-active"
+                data-caption="Materiales y oficio, en nuestro taller."
+                aria-hidden="false"
+              >
+                <img
+                  decoding="async"
+                  src="assets/workshop-detail-refined.webp"
+                  width="766"
+                  height="692"
+                  loading="lazy"
+                  alt="Detalle de materiales y trabajo en el taller de Promover"
+                />
+              </span>
+              <figcaption>Materiales y oficio, en nuestro taller.</figcaption>
             </figure>
           </div>
           <div class="process-steps">
