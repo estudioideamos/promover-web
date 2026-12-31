@@ -282,8 +282,7 @@
   color: var(--white);
 }
 .category:hover .arrow-icon {
-  transform: translate(2px, -2px);
-  transition: transform 0.3s;
+  transform: none;
 }
 .category-title {
   position: relative;
