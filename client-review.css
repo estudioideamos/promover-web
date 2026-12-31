@@ -1,0 +1,87 @@
+/* Client review: the brand leads, with a quieter opening headline. */
+@media (min-width: 1101px) {
+  .header {
+    height: 96px;
+  }
+  .header .brand .original-lockup,
+  .header.scrolled .brand .original-lockup {
+    width: 300px;
+  }
+  .hero .hero-copy {
+    justify-content: flex-start;
+    padding-top: 6px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 4.1vw, 66px) !important;
+    margin-top: 22px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .header .brand .original-lockup,
+  .header.scrolled .brand .original-lockup {
+    width: 240px;
+  }
+  .header #navigation {
+    gap: 12px;
+  }
+  .header #navigation > a:not(.nav-contact) {
+    font-size: 12px !important;
+  }
+  .header .nav-contact {
+    padding: 13px 12px;
+  }
+  .hero .hero-copy {
+    justify-content: flex-start;
+    padding-top: 6px;
+  }
+  .hero h1 {
+    font-size: 46px !important;
+    margin-top: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .header {
+    height: 82px;
+    gap: 15px;
+  }
+  .header .brand .original-lockup,
+  .header.scrolled .brand .original-lockup {
+    width: clamp(204px, 59vw, 240px);
+  }
+  .hero .hero-copy {
+    padding-top: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 10.4vw, 64px) !important;
+    margin-top: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .header .brand .original-lockup,
+  .header.scrolled .brand .original-lockup {
+    width: 204px;
+  }
+}
+/* Use the official Instagram glyph in its familiar gradient in every context. */
+.brand-icon-instagram,
+.mobile-menu-contact a > img[src*="instagram.svg"],
+.dialog-source img[src*="instagram.svg"],
+.contact-channel-icon img[src*="instagram.svg"] {
+  filter: none !important;
+  opacity: 1;
+}
+.film-link .play-icon:has(.brand-icon-instagram) {
+  background: #fcfaf5;
+}
+@media (max-width: 760px) {
+  .hero .hero-art {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1531 / 1027;
+  }
+  .hero .hero-art .hero-product {
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}

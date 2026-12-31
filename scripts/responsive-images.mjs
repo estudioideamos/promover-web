@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { createHash } from "node:crypto";
 const sizes = {
   hero: "(max-width: 760px) 90vw, 50vw",
+  "hero-promover": "(max-width: 760px) 90vw, 50vw",
   textil: "(max-width: 760px) 88vw, 52vw",
   cuero: "(max-width: 760px) 88vw, 36vw",
   "workshop-refined": "(max-width: 760px) 88vw, 50vw",
@@ -55,7 +56,9 @@ export async function prepareResponsiveImages(pages) {
         prepared.set(base, { widths, metadata });
       }
       const { widths, metadata } = prepared.get(base),
-        size = sizes[base] || "(max-width: 760px) 88vw, 30vw";
+        size = tag.includes("film-divider-poster")
+          ? "100vw"
+          : sizes[base] || "(max-width: 760px) 88vw, 30vw";
       const srcset = widths
         .map((w) => `assets/${base}-${w}.avif ${w}w`)
         .join(", ");
@@ -66,10 +69,10 @@ export async function prepareResponsiveImages(pages) {
         tag,
         `<picture><source type="image/avif" srcset="${srcset}" sizes="${size}">${img}</picture>`,
       );
-      if (base === "hero" && tag.includes("hero-product"))
+      if (tag.includes("hero-product"))
         html = html.replace(
           "</head>",
-          `<link rel="preload" as="image" type="image/avif" href="assets/hero-960.avif" imagesrcset="${srcset}" imagesizes="${size}" fetchpriority="high"></head>`,
+          `<link rel="preload" as="image" type="image/avif" href="assets/${base}-960.avif" imagesrcset="${srcset}" imagesizes="${size}" fetchpriority="high"></head>`,
         );
     }
     fs.writeFileSync("dist/" + file, html);
